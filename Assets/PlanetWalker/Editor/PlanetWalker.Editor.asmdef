@@ -1,0 +1,7 @@
+{
+    "name": "PlanetWalker.Editor",
+    "rootNamespace": "PlanetWalker.EditorTools",
+    "references": ["PlanetWalker"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

@@ -1,0 +1,6 @@
+{
+    "name": "PlanetWalker",
+    "rootNamespace": "PlanetWalker",
+    "references": ["Unity.InputSystem"],
+    "autoReferenced": true
+}
