@@ -7,24 +7,27 @@ namespace PlanetWalker.Tests
     {
         private const float Tolerance = 0.001f;
 
+        /// <summary>거리 감쇠를 켜면 반지름 두 배 거리에서 중력이 4분의 1이 된다.</summary>
         [Test]
-        public void 거리_감쇠를_켜면_반지름_두_배_거리에서_중력이_4분의_1이_된다()
+        public void GravityStrength_AtTwiceRadius_IsQuarter()
         {
             float strength = SurfaceMath.GravityStrength(20f, 10f, 8f, true);
 
             Assert.That(strength, Is.EqualTo(2f).Within(Tolerance));
         }
 
+        /// <summary>표면 안쪽에서는 중력이 표면 값보다 커지지 않는다.</summary>
         [Test]
-        public void 표면_안쪽에서는_중력이_표면_값보다_커지지_않는다()
+        public void GravityStrength_InsideSurface_IsClamped()
         {
             float strength = SurfaceMath.GravityStrength(0.01f, 10f, 8f, true);
 
             Assert.That(strength, Is.EqualTo(8f).Within(Tolerance));
         }
 
+        /// <summary>진행 방향이 위쪽과 평행해도 접평면 방향을 돌려준다.</summary>
         [Test]
-        public void 진행_방향이_위쪽과_평행해도_접평면_방향을_돌려준다()
+        public void HeadingOnSurface_ParallelToUp_ReturnsTangent()
         {
             foreach (Vector3 up in new[] { Vector3.up, Vector3.down, Vector3.right, Vector3.forward })
             {
@@ -35,16 +38,18 @@ namespace PlanetWalker.Tests
             }
         }
 
+        /// <summary>양수 각도로 돌면 오른쪽을 향한다.</summary>
         [Test]
-        public void 양수_각도로_돌면_오른쪽을_향한다()
+        public void Turn_PositiveAngle_TurnsRight()
         {
             Vector3 heading = SurfaceMath.Turn(Vector3.forward, Vector3.up, 90f);
 
             Assert.That(Vector3.Distance(heading, Vector3.right), Is.LessThan(Tolerance));
         }
 
+        /// <summary>가파른 면으로 파고드는 속도만 제거하고 옆으로 가는 속도는 남긴다.</summary>
         [Test]
-        public void 가파른_면으로_파고드는_속도만_제거하고_옆으로_가는_속도는_남긴다()
+        public void RemoveVelocityInto_MovingIntoSlope_KeepsSidewaysVelocity()
         {
             Vector3 wallNormal = Vector3.back;
             Vector3 velocity = new Vector3(2f, 0f, 3f);
@@ -54,8 +59,9 @@ namespace PlanetWalker.Tests
             Assert.That(Vector3.Distance(result, new Vector3(2f, 0f, 0f)), Is.LessThan(Tolerance));
         }
 
+        /// <summary>가파른 면에서 멀어지는 속도는 그대로 둔다.</summary>
         [Test]
-        public void 가파른_면에서_멀어지는_속도는_그대로_둔다()
+        public void RemoveVelocityInto_MovingAway_KeepsVelocity()
         {
             Vector3 velocity = new Vector3(0f, 0f, -3f);
 

@@ -24,15 +24,17 @@ namespace PlanetWalker.Tests
             Object.DestroyImmediate(config);
         }
 
+        /// <summary>최대 경사보다 가파른 면은 걸을 수 없다.</summary>
         [Test]
-        public void 최대_경사보다_가파른_면은_걸을_수_없다()
+        public void GroundContact_SteeperThanLimit_IsNotWalkable()
         {
             Assert.That(GroundAtSlope(config.MaxSlopeAngle - 1f).IsWalkable, Is.True);
             Assert.That(GroundAtSlope(config.MaxSlopeAngle + 1f).IsWalkable, Is.False);
         }
 
+        /// <summary>오르막에서는 지면을 따라 최고 속도로 이동한다.</summary>
         [Test]
-        public void 오르막에서는_지면을_따라_최고_속도로_이동한다()
+        public void NextVelocity_OnUphill_ReachesMoveSpeedAlongGround()
         {
             GroundContact ground = GroundAtSlope(30f);
             Vector3 velocity = Vector3.zero;
@@ -48,8 +50,9 @@ namespace PlanetWalker.Tests
             Assert.That(velocity.y, Is.GreaterThan(0f));
         }
 
+        /// <summary>공중에서 입력이 없으면 속도를 유지한다.</summary>
         [Test]
-        public void 공중에서_입력이_없으면_속도를_유지한다()
+        public void NextVelocity_InAirWithoutInput_KeepsVelocity()
         {
             Vector3 velocity = new Vector3(1f, -2f, 3f);
 
@@ -59,8 +62,9 @@ namespace PlanetWalker.Tests
             Assert.That(Vector3.Distance(result, velocity), Is.LessThan(0.001f));
         }
 
+        /// <summary>점프하면 설정한 높이까지 오른다.</summary>
         [Test]
-        public void 점프하면_설정한_높이까지_오른다()
+        public void Jump_ReachesConfiguredHeight()
         {
             Vector3 velocity = motor.Jump(Vector3.zero, Vector3.up, Gravity);
 
@@ -71,7 +75,7 @@ namespace PlanetWalker.Tests
 
         /// <summary>극점을 지나 행성을 한 바퀴 돌아도 방향이 뒤집히지 않고 출발점으로 돌아와야 한다.</summary>
         [Test]
-        public void 극점을_지나_한_바퀴_돌면_출발점으로_돌아온다()
+        public void NextVelocity_FullLapOverPoles_ReturnsToStart()
         {
             const float radius = 20f;
             Vector3 start = Vector3.right * radius;
